@@ -84,6 +84,19 @@ to write. If only later days break, it writes `data.js` and then stops with the 
 command to run, which re-picks just those entries using the same rules. It also warns when
 the calendar has under 30 days left.
 
+## Reference pages (build-pages.js)
+
+`build-pages.js` fills the generated parts of two site pages:
+
+- `../drivers.html`: the quick facts, the drivers-by-mode table and the full driver table, from `../data.js`.
+- `../past-answers.html`: every daily answer before today from puzzle #133 on, from `../answers.js`.
+  The browser re-renders this table from `answers.js` (`../past-answers.js`), so new days
+  appear without a rebuild; the built copy is what crawlers and no-JS visitors see.
+
+Only the regions between `<!-- build:NAME -->` and `<!-- /build:NAME -->` are rewritten; the rest
+of each page is hand-written. `merge-nascar.js` and `build-calendar.js` run it automatically, or
+run `node build-pages.js` on its own.
+
 ## Architecture
 
 ```
@@ -92,6 +105,7 @@ import/
 ├── run.js               # orchestrator: collect → emit output/
 ├── merge-nascar.js      # hardcoded legends + team fallbacks, golden tests, write ../data.js
 ├── build-calendar.js    # frozen daily-answer calendar → ../answers.js
+├── build-pages.js       # driver list + past answers → ../drivers.html, ../past-answers.html
 ├── sources/
 │   └── nascar.js        # season standings + "Teams and drivers" + champions list
 ├── lib/

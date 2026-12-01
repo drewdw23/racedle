@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildPages } from "./build-pages.js";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const DATA_JS = join(__dir, "..", "data.js");
@@ -272,6 +273,7 @@ const dupAll = new Set();
 for (const d of OUT) { const k = strip(d.name); if (dupAll.has(k)) fail(`post-merge duplicate: ${d.name}`); dupAll.add(k); }
 console.log(`merged: ${OUT.length} NASCAR drivers (${legends.size} pre-1970 legends hardcoded, ${emit.filter((r) => teams.has(strip(r.name))).length} team fallbacks)`);
 console.log(`dropped ${dropped.length} still-incomplete: ${dropped.map((r) => r.name).join(", ") || "(none)"}`);
+buildPages(); // drivers.html / past-answers.html follow data.js
 if (calendarRepair) {
   process.stderr.write(`\nCALENDAR NEEDS REPAIR: ${calendarRepair}\n`);
   process.exit(1);

@@ -32,6 +32,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildPages } from "./build-pages.js";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const DATA_JS = join(__dir, "..", "data.js");
@@ -179,6 +180,8 @@ ${lines.join("\n")}
 };
 `
 );
+
+buildPages(); // past-answers.html follows answers.js
 
 // ---------- report ----------
 console.log(`answers.js: #${keys[0]} (${cal[keys[0]].date}) .. #${keys.at(-1)} (${cal[keys.at(-1)].date}) — ${keys.length} days`);
