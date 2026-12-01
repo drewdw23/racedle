@@ -1,8 +1,8 @@
 /* Fill the generated parts of the two reference pages from ../data.js and
    ../answers.js:
 
-   - ../drivers.html       quick facts, drivers-by-mode table, and the full
-                           driver table (search/filter/sort is drivers.js)
+   - ../drivers.html       the drivers-by-mode table and the full driver
+                           table (search/filter/sort is drivers.js)
    - ../past-answers.html  every daily answer before today, from puzzle
                            #ARCHIVE_FIRST on. This is a snapshot for crawlers
                            and no-JS visitors; past-answers.js re-renders it in
@@ -34,13 +34,11 @@ const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Row id for a driver (drivers.html#d-richard-petty). Must match slug() in past-answers.js.
 const slug = (name) =>
-  "d-" + name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  "d-" + name.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const decadeOf = (y) => Math.floor(y / 10) * 10;
 const fmtDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const list = (names) =>
-  names.length <= 2 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
 /* Replace the content between the markers, keeping the opening marker's indent. */
 function fill(html, name, body, file) {
@@ -61,23 +59,6 @@ function rewrite(file, regions) {
 function driversPage(DRIVERS, GENRES) {
   const I = "    "; // indent inside <main>
   const byWins = (a, b) => b.wins - a.wins || a.name.localeCompare(b.name);
-  const champs = DRIVERS.filter((d) => d.titles > 0);
-  const active = DRIVERS.filter((d) => d.status === "Active");
-  const topWins = DRIVERS.slice().sort(byWins).slice(0, 5);
-  const maxTitles = Math.max(...DRIVERS.map((d) => d.titles));
-  const topTitles = DRIVERS.filter((d) => d.titles === maxTitles).map((d) => d.name).sort();
-  const pre1970 = DRIVERS.filter((d) => d.debut < 1970);
-
-  const facts = [
-    `${I}<ul class="facts">`,
-    `${I}  <li><strong>${DRIVERS.length}</strong> drivers in all, <strong>${active.length}</strong> of them currently active.</li>`,
-    `${I}  <li><strong>${champs.length}</strong> Cup Series champions, with <strong>${champs.reduce((s, d) => s + d.titles, 0)}</strong> titles between them.</li>`,
-    `${I}  <li>Most titles: ${esc(list(topTitles))}, with ${maxTitles} each.</li>`,
-    `${I}  <li>Most career Cup wins: ${topWins.map((d) => `${esc(d.name)} (${d.wins})`).join(", ")}.</li>`,
-    `${I}  <li><strong>${pre1970.length}</strong> drivers debuted before 1970 and raced full-time into the '70s. They appear in Ultimate only.</li>`,
-    `${I}</ul>`,
-  ].join("\n");
-
   const modeRows = GENRES.map((g) => {
     const pool = g.decades ? DRIVERS.filter((d) => g.decades.includes(decadeOf(d.debut))) : DRIVERS;
     const best = pool.slice().sort(byWins)[0];
@@ -103,7 +84,7 @@ function driversPage(DRIVERS, GENRES) {
     `<td class="num">${d.wins}</td><td>${d.status}</td><td class="num">${d.debut}</td></tr>`
   ).join("\n");
 
-  rewrite("drivers.html", { facts, modes, rows });
+  rewrite("drivers.html", { modes, rows });
   return DRIVERS.length;
 }
 

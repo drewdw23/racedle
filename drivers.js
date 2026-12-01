@@ -18,7 +18,7 @@
   const empty = document.getElementById("driver-empty");
   document.getElementById("driver-tools").hidden = false;
 
-  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
   const haystack = rows.map((r) => norm(`${r.cells[0].textContent} ${r.cells[1].textContent}`));
 
   function applyFilters() {

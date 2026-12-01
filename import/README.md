@@ -88,7 +88,7 @@ the calendar has under 30 days left.
 
 `build-pages.js` fills the generated parts of two site pages:
 
-- `../drivers.html`: the quick facts, the drivers-by-mode table and the full driver table, from `../data.js`.
+- `../drivers.html`: the drivers-by-mode table and the full driver table, from `../data.js`.
 - `../past-answers.html`: every daily answer before today from puzzle #133 on, from `../answers.js`.
   The browser re-renders this table from `answers.js` (`../past-answers.js`), so new days
   appear without a rebuild; the built copy is what crawlers and no-JS visitors see.

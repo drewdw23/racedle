@@ -19,7 +19,7 @@
     String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   // Must match slug() in import/build-pages.js (the row ids on drivers.html).
   const slug = (name) =>
-    "d-" + name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    "d-" + name.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const fmtDate = (iso) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
